@@ -1,0 +1,1592 @@
+/* =====================================================================
+   Prism Dashboard theme
+
+   Every colour a screen uses comes from the design tokens below. The light values are the default; the dark values apply
+   when <html theme="dark"> is set (the theme switch in the top bar does that; "System" follows the operating system).
+   Pairs that carry text are chosen so that ordinary text reaches a 4.5:1 contrast ratio in both themes; a test in the
+   project (ThemeContrastTest) reads this file and fails if a pair drops below it.
+   ===================================================================== */
+
+html {
+  /* surfaces */
+  --prism-bg: #f5f7fb;
+  --prism-surface: #ffffff;
+  --prism-surface-alt: #f8fafc;
+  --prism-surface-hover: #f1f5fb;
+  --prism-surface-selected: #e6efff;
+  --prism-border: #cbd5e1;
+  --prism-border-soft: #e2e8f0;
+  --prism-input-border: #76869e;
+
+  /* text */
+  --prism-text-strong: #0f172a;
+  --prism-text: #1e293b;
+  --prism-text-muted: #4b5b72;
+
+  /* meaning */
+  --prism-primary: #1d4ed8;
+  --prism-primary-contrast: #ffffff;
+  --prism-primary-soft: rgba(29, 78, 216, 0.10);
+  --prism-link: #1d4ed8;
+  --prism-success: #15803d;
+  --prism-warning: #92400e;
+  --prism-danger: #b91c1c;
+  --prism-focus: #1d4ed8;
+
+  /* decoration only (indicators, selected edges); text and button fills use the AA-checked tokens above */
+  --prism-accent: #3b82f6;
+
+  /* the space between cards and widgets */
+  --prism-gap: 1rem;
+  --prism-page-header-gap: 0.75rem;
+
+  /* Summary panels: the three top panels share one height, the four workflow panels below share another */
+  --prism-panel-height-primary: 320px;
+  --prism-panel-height-lower: 280px;
+  --prism-panel-radius: 16px;
+
+  /* the top bar */
+  --prism-header-bg: #ffffff;
+
+  /* the patient dialog header: a lighter neutral in light mode, the navy of the header and sidebar in dark mode */
+  --prism-dialog-header-bg: #e8eef7;
+  --prism-dialog-header-text: #0f172a;
+  --prism-dialog-header-border: #cbd5e1;
+
+  /* the side drawer is the same dark slate in both themes */
+  --prism-drawer-bg: #111827;
+  --prism-drawer-text: #f1f5f9;
+  --prism-drawer-muted: #94a3b8;
+  --prism-drawer-current-bg: #1e3d5a;
+  --prism-drawer-hover-bg: #243247;
+  --prism-drawer-accent: #60a5fa;
+  --prism-drawer-danger: #fca5a5;
+  --prism-drawer-surface: rgba(255, 255, 255, 0.06);
+  --prism-drawer-border: rgba(255, 255, 255, 0.14);
+
+  --prism-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --prism-shadow-raised: 0 10px 24px rgba(15, 23, 42, 0.12);
+
+  /* Lumo (Vaadin) reads these */
+  --lumo-base-color: var(--prism-bg);
+  --lumo-body-text-color: var(--prism-text);
+  --lumo-secondary-text-color: var(--prism-text-muted);
+  --lumo-tertiary-text-color: var(--prism-text-muted);
+  --lumo-header-text-color: var(--prism-text-strong);
+  --lumo-primary-color: var(--prism-primary);
+  --lumo-primary-text-color: var(--prism-link);
+  --lumo-primary-contrast-color: var(--prism-primary-contrast);
+  --lumo-success-text-color: var(--prism-success);
+  --lumo-error-text-color: var(--prism-danger);
+  --lumo-contrast-5pct: rgba(15, 23, 42, 0.04);
+  --lumo-contrast-10pct: rgba(15, 23, 42, 0.08);
+  --lumo-contrast-20pct: rgba(15, 23, 42, 0.12);
+  --lumo-contrast-30pct: rgba(15, 23, 42, 0.18);
+  --lumo-contrast-50pct: rgba(15, 23, 42, 0.30);
+  --lumo-contrast-70pct: rgba(15, 23, 42, 0.50);
+
+  /* names used by earlier screens */
+  --pacs-bg: var(--prism-bg);
+  --pacs-bg-soft: var(--prism-surface);
+  --pacs-bg-elevated: var(--prism-surface);
+  --pacs-border: var(--prism-border);
+  --pacs-text: var(--prism-text);
+  --pacs-text-soft: var(--prism-text-muted);
+  --pacs-text-muted: var(--prism-text-muted);
+  --pacs-accent: var(--prism-primary);
+  --pacs-accent-soft: var(--prism-primary-soft);
+  --pacs-accent-strong: var(--prism-primary);
+}
+
+html[theme~="dark"] {
+  color-scheme: dark;
+
+  /* one family: main #0b1220, header and sidebar #111827, cards #182335, hover #243247, borders #29374c */
+  --prism-bg: #0b1220;
+  --prism-surface: #182335;
+  --prism-surface-alt: #1d2a40;
+  --prism-surface-hover: #243247;
+  --prism-surface-selected: #1f3350;
+  --prism-border: #29374c;
+  --prism-border-soft: #223049;
+  --prism-input-border: #6b7f9e;
+
+  --prism-text-strong: #ffffff;
+  --prism-text: #f1f5f9;
+  --prism-text-muted: #94a3b8;
+
+  --prism-primary: #2563eb;
+  --prism-primary-contrast: #ffffff;
+  --prism-primary-soft: rgba(59, 130, 246, 0.18);
+  --prism-link: #8fb0ff;
+  --prism-success: #4ade80;
+  --prism-warning: #fbbf24;
+  --prism-danger: #f87171;
+  --prism-focus: #8fb0ff;
+
+  --prism-header-bg: #111827;
+
+  --prism-dialog-header-bg: #111827;
+  --prism-dialog-header-text: #ffffff;
+  --prism-dialog-header-border: #29374c;
+
+  --prism-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --prism-shadow-raised: 0 10px 24px rgba(0, 0, 0, 0.55);
+
+  --lumo-base-color: var(--prism-bg);
+  --lumo-body-text-color: var(--prism-text);
+  --lumo-secondary-text-color: var(--prism-text-muted);
+  --lumo-tertiary-text-color: var(--prism-text-muted);
+  --lumo-header-text-color: var(--prism-text-strong);
+  --lumo-primary-color: var(--prism-primary);
+  --lumo-primary-text-color: var(--prism-link);
+  --lumo-success-text-color: var(--prism-success);
+  --lumo-error-text-color: var(--prism-danger);
+  --lumo-contrast-5pct: rgba(255, 255, 255, 0.05);
+  --lumo-contrast-10pct: rgba(255, 255, 255, 0.10);
+  --lumo-contrast-20pct: rgba(255, 255, 255, 0.16);
+  --lumo-contrast-30pct: rgba(255, 255, 255, 0.24);
+  --lumo-contrast-50pct: rgba(255, 255, 255, 0.40);
+  --lumo-contrast-70pct: rgba(255, 255, 255, 0.62);
+}
+
+body {
+  background: var(--prism-bg);
+  color: var(--prism-text);
+}
+
+vaadin-app-layout {
+  background: var(--prism-bg);
+  color: var(--prism-text);
+}
+
+/* =========================
+   Accessibility
+   ========================= */
+
+:focus-visible {
+  outline: 2px solid var(--prism-focus);
+  outline-offset: 2px;
+}
+
+vaadin-button:focus-visible,
+vaadin-tab:focus-visible,
+vaadin-side-nav-item:focus-visible {
+  outline: 2px solid var(--prism-focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 1000;
+  padding: 0.5rem 0.9rem;
+  background: var(--prism-primary);
+  color: var(--prism-primary-contrast);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================
+   Layout shell
+   ========================= */
+
+vaadin-app-layout::part(navbar) {
+  background: var(--prism-header-bg);
+  border-bottom: 1px solid var(--prism-border);
+  color: var(--prism-text);
+}
+
+vaadin-app-layout::part(drawer) {
+  background: var(--prism-drawer-bg);
+  border-right: none;
+  color: var(--prism-drawer-text);
+}
+
+vaadin-side-nav {
+  padding: 0.5rem 0.75rem;
+  color: var(--prism-drawer-text);
+}
+
+vaadin-side-nav::part(label),
+vaadin-side-nav [slot="label"] {
+  color: var(--prism-drawer-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+vaadin-side-nav::part(toggle-button) {
+  color: var(--prism-drawer-muted);
+}
+
+vaadin-side-nav-item {
+  color: var(--prism-drawer-text);
+}
+
+vaadin-side-nav-item::part(content),
+vaadin-side-nav-item::part(link) {
+  color: var(--prism-drawer-text);
+}
+
+vaadin-side-nav-item::part(link) {
+  border-radius: 10px;
+  min-height: 40px;
+  line-height: 1.4;
+  padding: 0.25rem 10px;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+vaadin-side-nav-item::part(link):hover {
+  background: var(--prism-drawer-hover-bg);
+}
+
+vaadin-side-nav-item[current]::part(link) {
+  background: var(--prism-drawer-current-bg);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+vaadin-side-nav-item vaadin-icon {
+  color: var(--prism-drawer-muted);
+  opacity: 1;
+}
+
+vaadin-side-nav-item[current] vaadin-icon {
+  color: #ffffff;
+}
+
+/* =========================
+   Menu sections
+   Three expandable sections (Operations, Management, Administration). The section label is the toggle; items are flat.
+   ========================= */
+
+vaadin-side-nav[data-group] {
+  margin-bottom: 0.25rem;
+}
+
+vaadin-side-nav[data-group]::part(label) {
+  min-height: 36px;
+}
+
+vaadin-side-nav-item.prism-nav-item::part(link) {
+  min-height: 38px;
+  font-size: 0.92rem;
+}
+
+vaadin-side-nav-item.prism-nav-item[current]::part(link) {
+  position: relative;
+}
+
+vaadin-side-nav-item.prism-nav-item[current]::part(link)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  height: 64%;
+  width: 4px;
+  background-color: var(--prism-drawer-accent);
+  border-radius: 0 4px 4px 0;
+}
+
+/* =========================
+   Fluid page layout
+   A page fills the width it is given. Grids choose their own column count from the space available, so nothing is
+   pinned to a fixed width and a card never becomes unreadably wide: tracks stop growing at 1fr of the row, and tables
+   keep a sensible minimum width and scroll sideways only when they have to.
+   ========================= */
+
+.prism-page {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding: clamp(0.75rem, 1.5vw, 2rem);
+  container-type: inline-size;
+  container-name: prism-page;
+}
+
+.prism-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--prism-gap, 1rem);
+  width: 100%;
+  min-width: 0;
+}
+
+.prism-auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--prism-gap, 1rem);
+  width: 100%;
+  min-width: 0;
+}
+
+/* a few wide cards (queues, widgets) rather than many small ones */
+.prism-widget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  gap: var(--prism-gap, 1rem);
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+}
+
+/* the workflow panels below the top row: one column, or two when the user chose that layout */
+.prism-lower-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(32rem, 100%), 1fr));
+  gap: var(--prism-gap, 1rem);
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+}
+
+/* a Summary panel: fixed height, the title stays, the body scrolls (or the table inside it does) */
+.prism-panel {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 1rem 0.75rem;
+  background: var(--prism-surface);
+  border: 1px solid var(--prism-border);
+  border-radius: var(--prism-panel-radius, 16px);
+  box-shadow: var(--prism-shadow);
+  overflow: hidden;
+}
+
+.prism-panel--primary {
+  height: var(--prism-panel-height-primary, 320px);
+  min-height: var(--prism-panel-height-primary, 320px);
+  max-height: var(--prism-panel-height-primary, 320px);
+}
+
+.prism-panel--lower {
+  height: var(--prism-panel-height-lower, 280px);
+  min-height: var(--prism-panel-height-lower, 280px);
+  max-height: var(--prism-panel-height-lower, 280px);
+}
+
+.prism-panel__title {
+  flex: 0 0 auto;
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--prism-text-strong);
+}
+
+.prism-panel__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* a table fills the body and scrolls itself, so its header row stays visible */
+.prism-panel__body > vaadin-grid {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}
+
+.prism-panel__body > :not(vaadin-grid) {
+  flex: 0 0 auto;
+}
+
+.prism-panel__empty {
+  margin: auto;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--prism-text-muted);
+}
+
+/* on very wide screens a card stays a readable width: another column opens instead of the cards growing */
+@media (min-width: 2200px) {
+  .prism-auto-grid {
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  }
+
+  .prism-widget-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(32rem, 100%), 1fr));
+  }
+}
+
+.prism-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.summary-shell,
+.summary-dashboard {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+/* a labelled bar: name, track, value; the value is also written out, so length and colour are never the only signal */
+.prism-bar-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) minmax(4rem, 1fr) minmax(6rem, 14rem);
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.prism-bar-track {
+  background: var(--prism-border-soft);
+  border-radius: 999px;
+  height: 10px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.prism-bar-fill {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--prism-accent);
+}
+
+@media (max-width: 600px) {
+  .prism-bar-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
+
+/* =========================
+   Content
+   ========================= */
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--prism-text-strong);
+}
+
+vaadin-vertical-layout > span,
+vaadin-horizontal-layout > span,
+span {
+  color: var(--prism-text);
+}
+
+a {
+  color: var(--prism-link);
+}
+
+vaadin-grid {
+  background: var(--prism-surface);
+  border: 1px solid var(--prism-border);
+  border-radius: 12px;
+  color: var(--prism-text);
+  box-shadow: var(--prism-shadow);
+}
+
+vaadin-grid::part(header-cell) {
+  background: var(--prism-surface-alt);
+  color: var(--prism-text);
+  border-bottom: 1px solid var(--prism-border);
+  font-weight: 700;
+}
+
+vaadin-grid::part(cell) {
+  background: transparent;
+  color: var(--prism-text);
+  border-bottom: 1px solid var(--prism-border-soft);
+}
+
+vaadin-grid::part(row):hover ::part(cell) {
+  background: var(--prism-surface-hover);
+}
+
+vaadin-text-field::part(label),
+vaadin-text-area::part(label),
+vaadin-date-picker::part(label),
+vaadin-combo-box::part(label),
+vaadin-select::part(label),
+vaadin-checkbox::part(label) {
+  color: var(--prism-text-muted);
+}
+
+vaadin-text-field::part(input-field),
+vaadin-date-picker::part(input-field),
+vaadin-combo-box::part(input-field),
+vaadin-text-area::part(input-field),
+vaadin-select::part(input-field) {
+  background: var(--prism-surface);
+  border: 1px solid var(--prism-input-border);
+  color: var(--prism-text);
+  border-radius: 10px;
+}
+
+vaadin-tabs {
+  color: var(--prism-text);
+}
+
+vaadin-dialog-overlay::part(overlay) {
+  overflow: hidden;
+  border-radius: var(--lumo-border-radius-l);
+}
+
+vaadin-dialog-overlay::part(content),
+vaadin-dialog-overlay::part(header),
+vaadin-dialog-overlay::part(footer) {
+  background: var(--prism-surface);
+  color: var(--prism-text);
+}
+
+vaadin-dialog-overlay::part(content) {
+  border: 1px solid var(--prism-border);
+  border-radius: 16px;
+  box-shadow: var(--prism-shadow-raised);
+}
+
+/* A card: a bounded surface for one thing a person can act on. */
+.prism-card {
+  background: var(--prism-surface);
+  border: 1px solid var(--prism-border);
+  border-radius: 12px;
+  box-shadow: var(--prism-shadow);
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.prism-card:focus-within,
+.prism-card:hover {
+  box-shadow: var(--prism-shadow-raised);
+}
+
+.prism-card--attention {
+  border-left: 4px solid var(--prism-warning);
+}
+
+.prism-card--critical {
+  border-left: 4px solid var(--prism-danger);
+}
+
+.prism-muted {
+  color: var(--prism-text-muted);
+}
+
+/* =========================
+   Page header (PageHeader): one title per page, actions on the right, nothing between the title and the content.
+   Size, spacing and colour are set here only, so the light and the dark theme follow and every page matches.
+   ========================= */
+
+.prism-page-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--prism-text-strong);
+}
+
+.prism-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0 0 var(--prism-page-header-gap, 0.75rem);
+}
+
+.prism-page-header__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.prism-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.prism-page-header__help {
+  color: var(--prism-text-muted);
+}
+
+/* =========================
+   Summary dashboard and grids
+   ========================= */
+
+.summary-dashboard {
+  gap: 0.75rem;
+}
+
+.summary-dashboard .summary-card {
+  transition: box-shadow 0.18s ease;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  background-clip: padding-box;
+}
+
+.summary-dashboard .summary-card:hover {
+  box-shadow: var(--prism-shadow-raised);
+}
+
+.summary-dashboard .summary-grid::part(header-cell) {
+  background: var(--prism-surface-alt);
+  color: var(--prism-text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--prism-border);
+  display: flex;
+  align-items: center;
+  height: 44px;
+}
+
+.summary-dashboard .summary-grid::part(cell) {
+  background: var(--prism-surface);
+  border-bottom: 1px solid var(--prism-border-soft);
+  color: var(--prism-text);
+}
+
+.summary-dashboard .summary-grid::part(row):hover ::part(cell) {
+  background: var(--prism-surface-hover);
+}
+
+.summary-dashboard vaadin-button[theme~="tertiary"] {
+  letter-spacing: 0;
+}
+
+.summary-dashboard .summary-grid-layout {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.25rem;
+}
+
+.summary-dashboard .summary-grid {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 1500px) {
+  .summary-dashboard .summary-grid-layout {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.summary-dashboard .summary-grid::part(row) {
+  transition: background 0.16s ease;
+}
+
+.summary-dashboard .summary-grid::part(body-cell) {
+  cursor: pointer;
+}
+
+.summary-dashboard .summary-card vaadin-button[theme~="tertiary-inline"] {
+  opacity: 0.9;
+}
+
+.summary-dashboard .summary-card vaadin-button[theme~="tertiary-inline"]:hover {
+  opacity: 1;
+}
+
+/* Make all grid rows consistent and not cramped */
+.summary-grid::part(row) {
+  min-height: 48px;
+}
+
+/* Align all cells vertically centered */
+.summary-grid::part(body-cell) {
+  display: flex;
+  align-items: center;
+}
+
+vaadin-grid.interactive-grid::part(body-cell) {
+  background-color: transparent;
+  transition: background-color 0.15s ease-in-out;
+  cursor: pointer;
+}
+
+vaadin-grid.interactive-grid::part(row):hover {
+  background-color: var(--prism-primary-soft);
+}
+
+vaadin-grid.interactive-grid::part(header-cell) {
+  background: var(--prism-surface-alt) !important;
+}
+
+vaadin-grid.interactive-grid::part(summary-selected-row-cell) {
+  background-color: var(--prism-primary-soft);
+}
+
+.workflow-grid {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.workflow-grid::part(header-cell) {
+  background: var(--prism-surface-alt);
+  color: var(--prism-text);
+  font-weight: 700;
+  border-bottom: 2px solid var(--prism-border);
+}
+
+.workflow-grid::part(body-cell) {
+  border-bottom: 1px solid var(--prism-border-soft);
+}
+
+/* =========================
+   Small screens
+   ========================= */
+
+@media (max-width: 900px) {
+  vaadin-dialog-overlay::part(overlay) {
+    max-width: 100vw;
+  }
+
+  vaadin-grid {
+    font-size: 0.9rem;
+  }
+
+  .prism-card {
+    padding: 0.75rem;
+  }
+}
+
+/* the five stage counters fit on one row wherever there is room for them */
+.prism-auto-grid.summary-metrics {
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+}
+
+@media (min-width: 2200px) {
+  .prism-auto-grid.summary-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 22rem));
+  }
+}
+
+/* a blocked task cannot be acted on, so its row is quieter and italic; it is also labelled "Blocked", so colour is never the only signal */
+vaadin-grid::part(task-blocked) {
+  background: var(--prism-surface-alt);
+  color: var(--prism-text-muted);
+  font-style: italic;
+}
+
+/* =========================
+   Alerts (administration): rules, recipients, templates, delivery
+   Every colour comes from the design tokens, so the light and the dark theme both follow.
+   ========================= */
+
+.nc-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--prism-gap, 1rem);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* children of the workspace use its full width (the layout it sits in would otherwise size them to their content) */
+.nc-page > * {
+  align-self: stretch;
+  min-width: 0;
+}
+
+
+.nc-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: var(--prism-gap, 1rem);
+}
+
+.nc-stat {
+  padding: 0.75rem 1rem;
+  background: var(--prism-surface);
+  border: 1px solid var(--prism-border);
+  border-radius: 12px;
+  box-shadow: var(--prism-shadow);
+}
+
+.nc-stat__value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--prism-text-strong);
+}
+
+.nc-stat__label {
+  font-size: 0.82rem;
+  color: var(--prism-text-muted);
+}
+
+.nc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--prism-surface);
+  border: 1px solid var(--prism-border);
+  border-radius: 14px;
+  box-shadow: var(--prism-shadow);
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.nc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.nc-toolbar__spacer {
+  flex: 1 1 auto;
+}
+
+.nc-grid {
+  width: 100%;
+  min-height: 12rem;
+}
+
+.nc-grid::part(header-cell) {
+  background: var(--prism-surface-alt);
+  color: var(--prism-text-muted);
+  font-weight: 700;
+}
+
+.nc-empty {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--prism-text-muted);
+}
+
+.nc-empty strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1.05rem;
+  color: var(--prism-text-strong);
+}
+
+.nc-name {
+  display: block;
+  font-weight: 700;
+  color: var(--prism-text-strong);
+}
+
+.nc-muted {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--prism-text-muted);
+}
+
+.nc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.nc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.8rem;
+  color: var(--prism-link);
+  background: var(--prism-primary-soft);
+  border-radius: 999px;
+}
+
+.nc-chip--outside {
+  color: var(--prism-warning);
+  background: var(--prism-surface-alt);
+  border: 1px solid var(--prism-border);
+}
+
+.nc-chip vaadin-button {
+  margin: 0;
+  min-width: 0;
+  height: 1.2rem;
+  padding: 0 0.25rem;
+}
+
+.nc-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-step {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.85rem;
+  color: var(--prism-text-muted);
+  border: 1px solid var(--prism-border);
+  border-radius: 999px;
+}
+
+.nc-step--done {
+  color: var(--prism-success);
+}
+
+.nc-step--current {
+  color: var(--prism-primary-contrast);
+  font-weight: 700;
+  background: var(--prism-primary);
+  border-color: var(--prism-primary);
+}
+
+.nc-note {
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  color: var(--prism-text);
+  background: var(--prism-surface-alt);
+  border: 1px solid var(--prism-border-soft);
+  border-radius: 10px;
+}
+
+.nc-problems {
+  margin: 0;
+  padding: 0.6rem 0.8rem 0.6rem 1.6rem;
+  font-size: 0.9rem;
+  color: var(--prism-danger);
+  background: var(--prism-surface-alt);
+  border: 1px solid var(--prism-danger);
+  border-radius: 10px;
+}
+
+.nc-ok {
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  color: var(--prism-success);
+  background: var(--prism-surface-alt);
+  border: 1px solid var(--prism-success);
+  border-radius: 10px;
+}
+
+.nc-preview {
+  margin: 0;
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--prism-text);
+  background: var(--prism-surface-alt);
+  border: 1px solid var(--prism-border);
+  border-radius: 10px;
+}
+
+.nc-preview__subject {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  color: var(--prism-text-strong);
+}
+
+.nc-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  gap: var(--prism-gap, 1rem);
+  align-items: start;
+}
+
+.nc-variables {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: 0.4rem;
+}
+
+.nc-variable {
+  padding: 0.35rem 0.5rem;
+  font-size: 0.82rem;
+  color: var(--prism-text);
+  background: var(--prism-surface-alt);
+  border: 1px solid var(--prism-border-soft);
+  border-radius: 8px;
+}
+
+.nc-variable code {
+  font-weight: 700;
+  color: var(--prism-link);
+}
+
+@media (max-width: 700px) {
+  .nc-toolbar > * {
+    flex: 1 1 100%;
+  }
+}
+
+/* =========================================================================
+   10202026 UI consistency cleanup: Tasks filters, Errors, Site Manager, the patient dialog and the sidebar profile plate.
+   Every colour is a design token above, so the light and the dark theme both follow; nothing below is a fixed colour.
+   ========================================================================= */
+
+/* the placeholder inside a field reads as secondary text in both themes */
+:is(vaadin-text-field, vaadin-text-area, vaadin-email-field, vaadin-password-field, vaadin-combo-box, vaadin-date-picker) > :is(input, textarea)::placeholder {
+  color: var(--prism-text-muted);
+  opacity: 1;
+}
+
+vaadin-email-field::part(label),
+vaadin-password-field::part(label) {
+  color: var(--prism-text-muted);
+}
+
+vaadin-email-field::part(input-field),
+vaadin-password-field::part(input-field) {
+  background: var(--prism-surface);
+  border: 1px solid var(--prism-input-border);
+  color: var(--prism-text);
+  border-radius: 10px;
+}
+
+/* the lists that open from a combo box or a select sit on the card surface like every other popup */
+vaadin-combo-box-overlay::part(overlay),
+vaadin-select-overlay::part(overlay) {
+  background: var(--prism-surface);
+  color: var(--prism-text);
+  border: 1px solid var(--prism-border);
+}
+
+/* ---- a row of filters (Tasks): every field is a label above an input of the same height, aligned on one baseline ---- */
+
+.prism-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.prism-filter-bar > * {
+  flex: 1 1 9rem;
+  min-width: 8rem;
+  max-width: 16rem;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .prism-filter-bar > * {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+/* ---- Errors: the Issue button is the description of the row; it truncates instead of widening the table ---- */
+
+vaadin-button.errors-issue-button {
+  max-width: 100%;
+  margin: 0;
+  justify-content: flex-start;
+}
+
+vaadin-button.errors-issue-button::part(label) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Site Manager ---- */
+
+.site-manager {
+  background: var(--prism-bg);
+  color: var(--prism-text);
+}
+
+.site-manager__body {
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.site-manager__label {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--prism-text);
+}
+
+.site-panel {
+  box-sizing: border-box;
+  background: var(--prism-surface);
+  border: 1px solid var(--prism-border);
+  border-radius: 14px;
+  box-shadow: var(--prism-shadow);
+  color: var(--prism-text);
+}
+
+.site-panel--list {
+  padding: 1rem 0.5rem 1rem 1rem;
+}
+
+.site-panel--details {
+  min-height: 420px;
+  padding: 1.25rem;
+  overflow: auto;
+}
+
+.site-list {
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 0.75rem;
+}
+
+.site-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.85rem;
+  background: var(--prism-surface-alt);
+  border: 1px solid var(--prism-border-soft);
+  border-radius: 14px;
+  box-shadow: var(--prism-shadow);
+  color: var(--prism-text);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.site-card:hover {
+  background: var(--prism-surface-hover);
+  border-color: var(--prism-border);
+}
+
+.site-card--selected,
+.site-card--selected:hover {
+  background: var(--prism-surface-selected);
+  border-color: var(--prism-accent);
+  box-shadow: var(--prism-shadow-raised);
+}
+
+.site-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.site-card__name {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--prism-text-strong);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.site-card__location {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--prism-text-muted);
+}
+
+.site-card__transfer {
+  font-size: 0.78rem;
+  color: var(--prism-text);
+}
+
+/* an Active / Inactive badge sits on its own opaque surface, so its text keeps its contrast on every card state */
+span.site-badge[theme~="badge"] {
+  flex: 0 0 auto;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--prism-text-muted);
+  background: var(--prism-surface);
+  border: 1px solid var(--prism-border);
+}
+
+span.site-badge[theme~="badge"][theme~="success"] {
+  color: var(--prism-success);
+  border-color: var(--prism-success);
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--prism-text-strong);
+}
+
+.site-tabs {
+  border-bottom: 1px solid var(--prism-border-soft);
+}
+
+.site-tabs vaadin-tab {
+  color: var(--prism-text-muted);
+}
+
+.site-tabs vaadin-tab:hover {
+  color: var(--prism-text-strong);
+}
+
+.site-tabs vaadin-tab[selected] {
+  color: var(--prism-link);
+}
+
+.site-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.site-info-card,
+.site-contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 1rem;
+  background: var(--prism-surface-alt);
+  border: 1px solid var(--prism-border);
+  border-radius: 14px;
+  box-shadow: var(--prism-shadow);
+  color: var(--prism-text);
+}
+
+.site-info-card__title {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--prism-text-strong);
+}
+
+.site-info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.site-info-row__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--prism-text-muted);
+}
+
+.site-info-row__value {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--prism-text);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.site-contact-card__name {
+  font-weight: 700;
+  color: var(--prism-text-strong);
+}
+
+.site-contact-card__title {
+  font-size: 0.82rem;
+  color: var(--prism-text-muted);
+}
+
+.site-empty {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--prism-text-muted);
+}
+
+.site-empty > span {
+  color: inherit;
+}
+
+/* ---- the patient dialog: header, tabs, body and footer follow the theme ---- */
+
+vaadin-dialog-overlay.patient-dialog::part(content) {
+  border: 1px solid var(--prism-border);
+}
+
+vaadin-dialog-overlay.patient-dialog::part(footer) {
+  background: var(--prism-surface);
+  border-top: 1px solid var(--prism-border-soft);
+}
+
+.patient-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-height: 60px;
+  padding: 0.75rem 1.25rem;
+  background: var(--prism-dialog-header-bg);
+  border-bottom: 1px solid var(--prism-dialog-header-border);
+  box-shadow: inset 0 3px 0 var(--prism-accent);
+  border-radius: 12px 12px 0 0;
+}
+
+.patient-dialog__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--prism-dialog-header-text);
+}
+
+vaadin-button.patient-dialog__close {
+  min-width: 36px;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border-radius: 8px;
+  color: var(--prism-dialog-header-text);
+}
+
+vaadin-button.patient-dialog__close:hover {
+  background: var(--prism-surface-hover);
+}
+
+.patient-dialog__tabs {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 1rem;
+  background: var(--prism-surface);
+  border-bottom: 1px solid var(--prism-border-soft);
+}
+
+vaadin-tab.patient-dialog__tab {
+  padding-inline: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--prism-text-muted);
+}
+
+vaadin-tab.patient-dialog__tab:hover {
+  color: var(--prism-text-strong);
+}
+
+vaadin-tab.patient-dialog__tab[selected] {
+  color: var(--prism-link);
+  font-weight: 600;
+}
+
+vaadin-tab.patient-dialog__tab[selected]::before {
+  background-color: var(--prism-accent);
+}
+
+.patient-dialog__body {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow-y: auto;
+  background: var(--prism-surface-alt);
+  color: var(--prism-text);
+}
+
+/* ---- the sidebar profile plate: avatar, name, role, Logout ---- */
+
+.prism-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: calc(100% - 1.5rem);
+  max-width: 14.5rem;
+  margin: 0 0.75rem 1rem;
+  padding: 0.65rem 0.7rem;
+  background: var(--prism-drawer-surface);
+  border: 1px solid var(--prism-drawer-border);
+  border-radius: 12px;
+  color: var(--prism-drawer-text);
+}
+
+.prism-profile__who {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.prism-profile__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--prism-drawer-text);
+  color: var(--prism-drawer-bg);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.prism-profile__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.prism-profile__name,
+.prism-profile__role {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prism-profile__name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--prism-drawer-text);
+}
+
+.prism-profile__role {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--prism-drawer-muted);
+}
+
+vaadin-button.sidebar-logout-button {
+  align-self: stretch;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  margin: 0;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--prism-drawer-text);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+vaadin-button.sidebar-logout-button:hover {
+  background: var(--prism-drawer-hover-bg);
+  color: var(--prism-drawer-danger);
+}
+
+vaadin-button.sidebar-logout-button:focus-visible {
+  outline: 2px solid var(--prism-drawer-accent);
+  outline-offset: 2px;
+}
+
+/* a short window: the plate gives up padding before it pushes the menu off the screen */
+@media (max-height: 640px) {
+  .prism-profile {
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+    padding: 0.45rem 0.6rem;
+  }
+
+  .prism-profile__avatar {
+    flex-basis: 1.9rem;
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+}
+
+/* =========================================================================
+   10202026 Phase 2.2: the account page sections, content previews, intake relay.
+   Tokens only, so the light and the dark theme both follow.
+   ========================================================================= */
+
+.user-section {
+  border: 1px solid var(--prism-border-soft);
+  border-radius: 12px;
+  background: var(--prism-surface);
+  color: var(--prism-text);
+}
+
+.user-section__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--prism-text);
+}
+
+.user-section__note {
+  font-size: 0.85rem;
+  color: var(--prism-text-muted);
+}
+
+/* a row a link pointed at (the issue or the order it opened) */
+.issue-card--focused {
+  outline: 2px solid var(--prism-accent, var(--lumo-primary-color));
+  outline-offset: 2px;
+  border-radius: 8px;
+  background: var(--prism-surface-selected, var(--prism-surface));
+}
+
+/* ---- the preview of an in-app notification (Alerts): the same pieces as the bell list and the Notifications page ---- */
+
+.inapp-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.inapp-preview__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--prism-text-muted);
+}
+
+.inapp-preview__bell,
+.inapp-preview__page {
+  background: var(--prism-surface);
+  color: var(--prism-text);
+  border: 1px solid var(--prism-border-soft);
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+}
+
+.inapp-preview__bell {
+  max-width: 22rem;
+}
+
+.inapp-preview__top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.inapp-preview__title {
+  font-weight: 700;
+}
+
+.inapp-preview__message {
+  color: var(--prism-text-muted);
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.inapp-preview__meta {
+  color: var(--prism-text-muted);
+  font-size: 0.75rem;
+}
+
+.inapp-preview__page {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.inapp-preview__text {
+  flex: 1;
+  min-width: 0;
+}

@@ -1,0 +1,13 @@
+# Copy to application-local.properties (which is git-ignored) and run with -Dspring.profiles.active=local
+# Never commit real values. Prefer environment variables on servers.
+
+spring.datasource.password=CHANGE_ME
+spring.security.oauth2.client.registration.keycloak.client-secret=CHANGE_ME
+spring.mail.password=CHANGE_ME
+
+# optional: enables Manage > Users
+# prism.keycloak.admin.client-secret=CHANGE_ME
+
+# development Keycloak without a mail server: create people with their email already marked verified, so a realm that requires
+# verification does not ask them to verify at first sign-in. Refused (the app will not start) under the production profile.
+# prism.keycloak.onboarding.dev-mark-email-verified=true

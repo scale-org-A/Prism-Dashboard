@@ -1,0 +1,15 @@
+target/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+.env
+application-local.properties
+
+# Vaadin generated frontend files
+src/main/frontend/generated/
+
+# database backups and dumps contain PHI
+*.dump
+*.dump.sha256
+*.part
